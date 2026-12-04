@@ -67,9 +67,7 @@ class Api(K8sWorkload):
                     name=workload.name,
                     namespace=service_namespace
                 ),
-                data={
-                    'config.yaml': yaml.safe_dump(workload.config_map)
-                }
+                data={item["file_name"]: item["content"] for item in workload.config_map}
             )
 
 class CronJob(K8sWorkload):

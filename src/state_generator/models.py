@@ -15,7 +15,7 @@ class Workload(BaseModel):
     container_port: int | None = None
     service_port: int | None = None
     env_variables: dict | None = None
-    config_map: dict | None = None
+    config_map: list[dict] | None = None
 
 class Service(BaseModel):
     name: str

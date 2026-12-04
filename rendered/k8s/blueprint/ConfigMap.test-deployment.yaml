@@ -4,6 +4,9 @@ metadata:
   name: test-deployment
   namespace: blueprint
 data:
-  config.yaml: |
-    HOST: example.com
-    PORT: 80
+  example.yaml: |
+    - About Me: I like dogs.
+      Another line: Walks in the park.
+  test.yaml: |-
+    - About Me: Cats are also nice.
+      Another line: Naps in the sun.

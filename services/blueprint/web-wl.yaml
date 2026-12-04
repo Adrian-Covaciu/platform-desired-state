@@ -9,5 +9,11 @@ container_port: 8080
 service_port: 80
 
 config_map:
-  PORT: 80
-  HOST: example.com
+  - file_name: example.yaml
+    content: |
+      - About Me: I like dogs.
+        Another line: Walks in the park.
+  - file_name: test.yaml
+    content: |
+      - About Me: Cats are also nice.
+        Another line: Naps in the sun.

@@ -13,7 +13,9 @@ config_map:
     content: |
       - About Me: I like dogs.
         Another line: Walks in the park.
+    mount_path_prefix: /app/config/
   - file_name: test.yaml
     content: |
       - About Me: Cats are also nice.
         Another line: Naps in the sun.
+    mount_path_prefix: /app/config/

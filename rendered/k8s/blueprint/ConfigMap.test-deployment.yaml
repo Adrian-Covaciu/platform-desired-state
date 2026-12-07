@@ -7,6 +7,6 @@ data:
   example.yaml: |
     - About Me: I like dogs.
       Another line: Walks in the park.
-  test.yaml: |-
+  test.yaml: |
     - About Me: Cats are also nice.
       Another line: Naps in the sun.

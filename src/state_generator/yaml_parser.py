@@ -1,6 +1,6 @@
 import yaml
 import os
-from models import *
+from state_generator.models import *
 from pathlib import Path
 
 def open_file(path: str) -> dict:

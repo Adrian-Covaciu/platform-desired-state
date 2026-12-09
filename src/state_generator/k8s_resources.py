@@ -1,16 +1,16 @@
 from constructs import Construct
-from imports import k8s
-from models import Workload
+from state_generator.imports import k8s
+from state_generator.models import Workload
 
 
 class K8sWorkload(Construct):
     def __init__(self, scope: Construct, id: str, *, workload: Workload):
         super().__init__(scope, id)
         ports = (
-                    [k8s.ContainerPort(container_port=workload.container_port)]
-                    if workload.container_port
-                    else None
-                )
+            [k8s.ContainerPort(container_port=workload.container_port)]
+            if workload.container_port
+            else None
+        )
         env_vars = (
             [
                 k8s.EnvVar(name=k, value=str(v))
@@ -28,15 +28,13 @@ class K8sWorkload(Construct):
                 )
                 for item in workload.config_map
             ]
-            if workload.env_variables
+            if workload.config_map
             else None
         )
-        security_context= (
-            k8s.SecurityContext(
-                allow_privilege_escalation=False,
-                capabilities=k8s.Capabilities(drop=["ALL"]),
-                read_only_root_filesystem=True
-            )
+        security_context = k8s.SecurityContext(
+            allow_privilege_escalation=False,
+            capabilities=k8s.Capabilities(drop=["ALL"]),
+            read_only_root_filesystem=True,
         )
         self.container = k8s.Container(
             name=workload.name,
@@ -45,7 +43,7 @@ class K8sWorkload(Construct):
             env=env_vars,
             volume_mounts=volume_mounts,
             image_pull_policy="Always",
-            security_context=security_context
+            security_context=security_context,
         )
 
 
@@ -77,9 +75,8 @@ class Api(K8sWorkload):
                             )
                         ],
                         security_context=k8s.PodSecurityContext(
-                                seccomp_profile=k8s.SeccompProfile(type="RuntimeDefault")
-                        )
-                        
+                            seccomp_profile=k8s.SeccompProfile(type="RuntimeDefault")
+                        ),
                     )
                 ),
             ),

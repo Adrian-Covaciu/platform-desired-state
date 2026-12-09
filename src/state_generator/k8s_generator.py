@@ -1,6 +1,6 @@
 from cdk8s import App, Chart, YamlOutputType
-from k8s_resources import Api, CronJob
-from yaml_parser import *
+from state_generator.k8s_resources import Api, CronJob
+from state_generator.yaml_parser import *
 from from_root import from_root
 import os
 

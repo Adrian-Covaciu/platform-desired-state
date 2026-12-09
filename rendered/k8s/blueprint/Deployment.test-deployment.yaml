@@ -17,9 +17,16 @@ spec:
             - name: Hello
               value: World
           image: busybox:latest
+          imagePullPolicy: Always
           name: test-deployment
           ports:
             - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
           volumeMounts:
             - mountPath: /app/config/example.yaml
               name: test-deployment
@@ -27,6 +34,9 @@ spec:
             - mountPath: /app/config/test.yaml
               name: test-deployment
               subPath: test.yaml
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       volumes:
         - configMap:
             name: test-deployment

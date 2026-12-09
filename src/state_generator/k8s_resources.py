@@ -31,12 +31,21 @@ class K8sWorkload(Construct):
             if workload.env_variables
             else None
         )
+        security_context= (
+            k8s.SecurityContext(
+                allow_privilege_escalation=False,
+                capabilities=k8s.Capabilities(drop=["ALL"]),
+                read_only_root_filesystem=True
+            )
+        )
         self.container = k8s.Container(
             name=workload.name,
             image=workload.image,
             ports=ports,
             env=env_vars,
-            volume_mounts=volume_mounts
+            volume_mounts=volume_mounts,
+            image_pull_policy="Always",
+            security_context=security_context
         )
 
 
@@ -67,6 +76,10 @@ class Api(K8sWorkload):
                                 ),
                             )
                         ],
+                        security_context=k8s.PodSecurityContext(
+                                seccomp_profile=k8s.SeccompProfile(type="RuntimeDefault")
+                        )
+                        
                     )
                 ),
             ),

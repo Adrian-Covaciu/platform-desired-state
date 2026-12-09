@@ -10,6 +10,13 @@ spec:
         spec:
           containers:
             - image: busybox:latest
+              imagePullPolicy: Always
               name: test-cronjob
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+                readOnlyRootFilesystem: true
           restartPolicy: OnFailure
   schedule: "* * * * *"

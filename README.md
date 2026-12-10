@@ -40,5 +40,5 @@ root/
 Install dependencies and run the generator:
 ```bash
 poetry install --no-root
-poetry run python src/state_generator/main.py
+poetry run generate
 ```

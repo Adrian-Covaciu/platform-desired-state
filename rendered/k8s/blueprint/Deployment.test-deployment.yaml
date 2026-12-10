@@ -11,6 +11,9 @@ spec:
     matchLabels:
       app: test-deployment
   template:
+    metadata:
+      labels:
+        app: test-deployment
     spec:
       containers:
         - env:

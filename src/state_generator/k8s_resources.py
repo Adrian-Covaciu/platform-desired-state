@@ -64,6 +64,9 @@ class Api(K8sWorkload):
                 replicas=workload.replicas,
                 selector=k8s.LabelSelector(match_labels={"app": workload.name}),
                 template=k8s.PodTemplateSpec(
+                    metadata=k8s.ObjectMeta(
+                        labels={"app": workload.name},
+                    ),
                     spec=k8s.PodSpec(
                         containers=[self.container],
                         volumes=[
@@ -77,7 +80,7 @@ class Api(K8sWorkload):
                         security_context=k8s.PodSecurityContext(
                             seccomp_profile=k8s.SeccompProfile(type="RuntimeDefault")
                         ),
-                    )
+                    ),
                 ),
             ),
         )
